@@ -1,0 +1,22 @@
+#paint
+{
+    border: 1px solid black;
+    margin: 10px 0 10px 0;
+    cursor: pointer;
+
+}
+#kolory button
+{
+    width: 40px;
+    height: 40px;
+    border-radius: 100%;
+    margin-top: 0;
+}
+#czarny
+{
+    background-color: black;
+}
+#czerwony
+{
+    background-color: red;
+}

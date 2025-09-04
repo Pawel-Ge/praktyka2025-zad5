@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="plotno"><canvas id="paint" width="500" height="700"></canvas></section>
+
+    <script>
+let canvas=document.getElementById("paint");
+
+let plotno=document.getElementById("plotno");
+let context=canvas.getContext("2d")
+let ismousedown=false;
+let kolor="#000";
+let x,y;
+let wielkosc=10;
+function  rysowanie(x,y)
+{
+    context.beginPath();
+    context.arc(x,y,wielkosc,0,Math.PI*2);
+    context.fillStyle=kolor;
+    context.fill();
+}
+canvas.addEventListener("mousedown",function (e){
+    ismousedown=true;
+    x=e.offsetX;
+    y=e.offsetY;
+
+});
+canvas.addEventListener("mousemove",function (e){
+    if(!ismousedown)  return;
+   let x2=e.offsetX;
+   let y2=e.offsetY;
+
+    rysowanie(x2,y2)
+    
+});
+canvas.addEventListener("mouseup",function (e){
+    ismousedown=false;
+    x=null;
+    y=null;
+
+});
+
+    </script>
+</body>
+</html>
